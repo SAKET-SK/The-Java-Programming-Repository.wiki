@@ -212,10 +212,12 @@ As the java support applet, portability and security features which are the very
 ***
  ## Simple java program
 * File name :- SampleOne.java
-* `class SampleOne
-{    
+```
+class SampleOne
+{
     public static void main(String args[])
     {
         System.out.println("Hello World");
     }
-}`
+}
+```
