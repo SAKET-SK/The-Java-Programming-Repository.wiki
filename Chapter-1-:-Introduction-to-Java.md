@@ -318,3 +318,17 @@ class Student
 // Roll Number = 12
 // Percentage = 86.5
 ```
+
+***
+## Java Tokens
+* Tokens are the smallest individual unit of the Java-Program.
+* Every meaningful entry in a Program is known as Token.
+* Every Java program is a collection of Tokens.
+* There are 5 types of tokens.
+
+## Keywords
+* Keywords are the words whose meaning is fixed and already known to the Complier.
+* Keywords are also called as reserved words.
+* There 50 keywords in Java.
+* Keywords are case sensitive and always written in lower case letters.
+* Note: boolean, true, false and null are not keywords, but we should not try to use them as user defined names in Java programs.
