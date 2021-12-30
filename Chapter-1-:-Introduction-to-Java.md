@@ -221,3 +221,18 @@ class SampleOne
     }
 }
 ```
+* Class Declaration 
+The first line declares a class, which is an object oriented construct. As stated earlier, Java is true object oriented so everything must be placed inside the class. 'class' is a keyword that and declares new class definition as follows. 'SampleOne' is a java identifier that specifies the name of the class to be defined.
+
+* Opening Brace
+Every class in Java starts off with opening brace and should close with same matching brace.
+
+* The Main Line
+The third line where main function is defined. Every java program must include a main method. This is the starting point for the interpreter to begin execution of program. A java application can have many classes but one of them must have a main() method to initiate the execution.
+Note that :- Java Applets will not use main() method.
+1. Public :- main() method stands unprotected and is accessible to all other classes.
+2. Static :- main() method belongs to class, not to any object.
+3. void :- main() does not return anything.
+
+* The Output Line
+Since Java is true object oriented language, every method must be part of the object. The 'println' method is a member of 'out' object which is static member of 'System' class. Every statement must end with semicolon.
