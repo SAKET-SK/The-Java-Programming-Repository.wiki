@@ -236,3 +236,63 @@ Note that :- Java Applets will not use main() method.
 
 * The Output Line
 Since Java is true object oriented language, every method must be part of the object. The 'println' method is a member of 'out' object which is static member of 'System' class. Every statement must end with semicolon.
+
+***
+## Java Program Structure
+
+Documentation Section:
+* It consists of set of comments lines that provides the name of the program, programmer and other details about the program.
+* Multiline comment /*------*/ and single line comment //------ both are available in Java. Java uses a third style of comment /**------*/ known as documentation comment. This form of comment is used for generating documentation automatically.
+
+Packages Statement:
+* It is used to declare and create user defined packages. It is not necessary that user defined class belongs to this package.
+Syntax: package package_name;
+Ex: package student;
+
+Import Statements:
+* It is used to import and use readymade classes and interfaces from the packages. It is similar to #include statement in C.
+Ex: import java.lang.*;
+* This statement will import all the classes and interfaces form the lang package of Java.
+
+Interface Statements:
+* Interface is like a class, but it contains only abstract methods and final, static variables. It is generally used to implement multiple inheritance.
+
+Class Definition:
+* A Java program may contain multiple class definitions. Classes in this section doesn’t have main().
+
+Main Method Class:
+* Every Java program should have main( ) function. Main method creates objects of various classes and establishes communication between them. Java programs start their execution from main method. It is the only essential part of the Java program.
+
+
+***
+
+## Command Line Arguments
+* Command Line Arguments are parameters that are supplied to the application program at the time of invoking its execution.
+* They must be supplied at the time of its execution after the file name.
+* In the main (), the args is declared as an array of strings known as string objects. Any arguments provided in the command line at the time of program execution, are passes to the array args as its elements.
+* Using index or subscripted notation we can access the individual elements of an array.
+* The number of elements in the array args can be getting with the length parameter, like: cnt = args.length;
+* Below Program illustrates the use of command line arguments.
+```
+// WAP to find sum and average of three numbers.
+import java.lang.*;
+import java.io.*;
+class CmdDemo
+{
+    public static void main(String args[])
+    {
+        int n1,n2,n3,sum,avg;
+        int n1=Integer.parseInt(args[0]);
+        int n2=Integer.parseInt(args[1]);
+        int n3=Integer.parseInt(args[2]);
+        sum=n1+n2+n3;
+        avg=sum/3;
+        System.out.println(“Sum = “ + sum);
+        System.out.println(“Average = “ + avg);
+    }
+}
+// Output: C:\>javac CmdDemo.java
+// C:\> java CmdDemo 10 30 20
+// Sum =30
+// Average = 20
+```
