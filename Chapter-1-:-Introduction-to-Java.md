@@ -296,3 +296,25 @@ class CmdDemo
 // Sum =30
 // Average = 20
 ```
+```
+// WAP to accept and print student details.
+import java.lang.*;
+import java.io.*;
+class Student
+{
+    public static void main(String args[])
+    {
+        String name = args [0];
+        int rollno=Integer.parseInt(args[1]);
+        float per=Float.parseFloat(args[2]);
+        System.out.println(“Name = “ + name);
+        System.out.println(“Roll Number = “ + rollno);
+        System.out.println(“Percentage = “ + per);
+    }
+}
+// Output: C:\>javac Student.java
+// C:\> java Student Amol 12 86.5
+// Name = Amol
+// Roll Number = 12
+// Percentage = 86.5
+```
