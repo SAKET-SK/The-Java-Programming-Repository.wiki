@@ -332,3 +332,25 @@ class Student
 * There 50 keywords in Java.
 * Keywords are case sensitive and always written in lower case letters.
 * Note: boolean, true, false and null are not keywords, but we should not try to use them as user defined names in Java programs.
+
+## Identifiers
+* Identifier refers to the names given to variables, class, functions or arrays.
+* These are user defined names and consist of sequence of letters and digits.
+* Ex: num1, main, a, b, n1, etc.
+
+Rules for Naming Identifiers:
+1. The first character in the identifier name must be an alphabet or underscore.
+2. It can be on any length.
+3. Identifier should not be a keyword.
+4. Uppercase and lowercase are significant.
+5. No commas or blank spaces are allowed within an identifier name.
+6. Must consist of only letters, digits, underscore or dollar sign.
+
+## Literals
+* Literals are sequence of characters (digits, letters and other characters) that represents constant value to be stored in variable.
+* Types of Literals:
+1. Integer literals
+2. Floating point literals
+3. Character literals
+4. String literals
+5. Boolean literals
