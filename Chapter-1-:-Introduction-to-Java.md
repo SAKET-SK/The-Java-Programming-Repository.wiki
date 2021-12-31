@@ -354,3 +354,189 @@ Rules for Naming Identifiers:
 3. Character literals
 4. String literals
 5. Boolean literals
+
+## Operators
+* An operator is a symbol that tells the computer to perform certain mathematical or logical calculations. Operators are used in programs to manipulate data and variables.
+* There are 8 types of operators are available in Java.
+
+## Constants
+* Constants in Java refer to fixed values that do not change during the execution of a program.
+
+Numeric Constants:
+These constants refer to the sequence of digits. It may have decimal point and + or - sign.
+1. Integer Constants:
+It refers to sequence of digits without decimal point. It is of three types octal, decimal and hexadecimal.
+Ex: 78, -78, 0 etc.
+
+2. Real Constants:
+Numbers containing fractional part separated by a decimal point is called real constant. It may also have + or – sign.
+Ex: 1.2, 3.14, -3.24 etc.
+
+Character Constants:
+These constants contain letters (alphabets) and any other character from Java character set.
+1. Single Character Constants:
+It contains any single character from Java character set & enclosed in a single quotation mark. These are represented by their ASCII values within computer.
+Ex: ’A’ ’b’ ’7’ ’+’ ’;’ etc.
+
+2. String Constants:
+Set of characters enclosed in double quotation mark is called as string constant.
+Ex: “Disha” “2015” etc.
+Backslash Character Constants:
+* These constants are used in output functions.
+* These are also called as escape sequences.
+* Note that each one represents one character, although they contain two.
+
+## Variables
+Variable is a quantity whose value changes continuously throughout the program execution.
+Rules for variable names:
+
+1. The first character in the variable name must be an alphabet or underscore.
+2. Variable name can be of any length.
+3. Variable should not be a keyword.
+4. Uppercase and lowercase are significant.
+5. No commas or blank spaces are allowed within a variable name.
+6. Must consist of only letters, digits, underscore or dollar sign.
+
+Types of variables:
+As variables are used to hold constants they are of constants type:
+1. Numeric Variables: These are used to represent numeric constants. Ex. prize, marks, etc.
+2. Character Variables: These are used to represent single character value. Ex. gender.
+3. String Variables: These are used to represent string values. Ex. city, stud_name, etc.
+
+Declaration of variables:
+After designing suitable variable names, we must declare them to the compiler. Declaration of variables must be done before they are used in the program.
+Declaration does 3 things:
+1. It specifies what type of data the variable will hold.
+2. It tells compiler what the variable name is.
+3. It specifies how many bytes it will require to store.
+Syntax: data-type variable1, variable2, ---, variable-n;
+Declaration must end with semicolon (;).
+Ex: int marks;
+char gender;
+float percentage;
+
+Initialization of Variables:
+Using Assignment Statement:
+It refers to assigning values to variables.
+Syntax: variable-name = value;
+Ex: marks = 75;
+gender = ’M’;
+percentage = 73.85f;
+
+It is also possible to assign a value to the variable at the time of declaration.
+Syntax: data-type variable-name = value;
+Ex: int marks = 75;
+It is also possible to assign values to more than one variable in one statement.
+Ex: p = q = r =0;
+
+Using Read Statement:
+We can give values interactively at run time through keyboard using readline() method. readLine() reads the input as a String which can be converted to required datatype using Wrapper classes. readLine() can generate IOException, so it needs to write in try block; otherwise we need to use throws IOException.
+
+```
+// Run time i/o using readLine().
+import java.io.*;
+class Demo
+{
+    public static void main(String args[]) throws IOException
+    {
+        String nm;
+        int rn;
+        float pr;
+        InputStreamReader i=new InputStreamReader(System.in);
+        BufferedReader b=new BufferedReader(i);
+        System.out.print("Input name: ");
+        nm = b.readLine();
+        System.out.print("Input rollno: ");
+        rn = Integer.parseInt(b.readLine());
+        System.out.print("Input percentage: ");
+        pr = Float.parseFloat(b.readLine());
+        System.out.println("Name="+nm);
+        System.out.println("Roll No="+rn);
+        System.out.print("Percentage="+pr);
+    }
+}
+// Output: Input name: Disha
+// Input rollno: 23
+// Input percentage: 86.4
+// Name = Disha
+// Roll No = 23
+// Percentage = 86.4
+```
+
+## Data Types
+* Data Type is a term which represents the type of value hold by the variable. Every variable in Java has the data type. Data type also specifies size of the value that can be stored.
+* Integer Types:
+Integers are whole numbers. Java has 4 types of integer storage, namely byte, short, int and long. Java does not support unsigned types and therefore all Java values are signed.
+Ex: 15, 567,-30, 0, etc.
+* Floating Point Types:
+It contains numbers with decimal point and with or without sign. There are two types of floating point storage, namely float (single-precision) and double (double-precision). In java floating point numbers are treated as double-precision quantities. To force them to be single-precision, we must append f or F to the numbers, like 3.14f or 3.14F.
+Ex: 15.7, 56.7, +30.5, -5.7, etc.
+* Character Type:
+A single character can be defined as a character (char) type data. It requires 2 bytes.
+Ex: ’A’, ’a’, ’-’, ’4’, etc.
+* Boolean Type:
+It is used to store true or false values. It is used to test the condition. It is denoted by boolean and require only 1 bit of storage.
+
+## Scope of variable
+* The area of the program where the variable is accessible (usable) is known as scope.
+Java variables are classified into three kinds:
+Instance Variables:
+* These are declared inside a class.
+* These are created when objects are instantiated (created) and therefore they are associated with the objects.
+* Separate copy of the variable will be created for every individual object of the class.
+* They take different values for each object.
+
+Class Variables:
+* These are declared inside the class.
+* Class variables are global to a class and belong to the entire set of objects of that class.
+* Only one memory location is created for each class variable.
+
+Local Variables:
+* These are declared inside a method / function.
+* These can be used only inside the method (in which it is declared). It cannot be used outside of that method.
+* These can also be declared inside the program blocks between { and }.
+* These can be used within only that block and cannot be used outside of that block.
+
+## Symbolic Constants
+* Symbolic constants refer to the variable name having value which cannot be changed.
+* They are also known as constant identifier or named constants.
+* For example, PI=3.14, this value cannot be changed so we can declare it as symbolic constant.
+
+Rules:
+* Symbolic constants names must be in capital letters (convention not a rule).
+* After declaration of symbolic constants, they should not be reassigned any other value.
+* Data types of symbolic constants must be specified.
+* Symbolic constants cannot be declared inside a method.
+
+Syntax:
+final data-type symbolic-name = value;
+
+Example:
+final float PI = 3.14f;
+Advantages:
+* Modification of the program becomes easy.
+* Understanding of the program becomes easy.
+
+## Typecasting
+* Casting is very necessary when a method returns a type which we don't require. 
+* Syntax :- type variable = (type) variable2;
+
+```
+// WAP to convert given number of days into months and day.
+import java.lang.*;
+import java.io.*;
+class DayMonth
+{
+    public static void main(String args[])
+    {
+        int num=Integer.parseInt(args[0]);
+        int days = num % 30;
+        int month = num / 30;
+        System.out.println(num+” days = “+month+” Month and “+days+” days.”);
+    }
+}
+// Output:
+// C:\>javac DayMonth.java
+// C:\> java DayMonth 76
+// 76 days = 2 Month and 16 days.
+```
