@@ -540,3 +540,50 @@ class DayMonth
 // C:\> java DayMonth 76
 // 76 days = 2 Month and 16 days.
 ```
+
+
+***
+## Operators and Expressions
+An operator is a symbol that tells the computer to perform certain mathematical or logical calculations. Operators are used in programs to manipulate data and variables.
+
+1. Arithmetic Operators:
+Arithmetic Operators are used to do arithmetic operations in a program. Expression containing Arithmetic Operator is called as Arithmetic Expression.
+Suppose, a= 7 and b = 3
+
+Categories of Arithmetic Expressions:
+i. Integer Arithmetic:
+When both the operands in a single arithmetic expression such as a + b are integers, the expression is called as integer expression, and operation is called integer arithmetic. Integer arithmetic always results in an integer value.
+Ex: 2 + 3 = 5
+
+ii. Real Arithmetic:
+When both the operands in a single arithmetic expression such as a + b are real, the expression is called as real expression, and operation is called real arithmetic. Real arithmetic always results in a real value.
+
+Ex: 2.5 + 3.2 = 5.7
+iii. Mixed-mode Arithmetic:
+When one of the operand is real and other is integer, the expression is called as mixed-mode arithmetic expression and operation is called as mixed-mode arithmetic.
+Ex: 5 / 2.0 = 2.5
+
+```
+// WAP to demonstrate Arithmetic Operators.
+import java.lang.*;
+class Arithmetic
+{
+    public static void main(String args[ ])
+    {
+        int a = Integer.parseInt(args[0]);
+        int b = Integer.parseInt(args[1]);
+        System.out.println(“Add = “ + (a+b));
+        System.out.println(“Sub = “ + (a-b));
+        System.out.println(“Mul = “ + (a*b));
+        System.out.println(“Div = “ + (a/b));
+        System.out.println(“Rem = “ + (a%b));
+    }
+}
+// Output: C:\> javac Arithmetic.java
+// C:\> java Arithmetic23 5
+// Add = 28
+// Sub = 18
+// Mul = 115
+// Div = 4
+// Rem = 3
+```
