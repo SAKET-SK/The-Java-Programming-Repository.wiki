@@ -587,3 +587,121 @@ class Arithmetic
 // Div = 4
 // Rem = 3
 ```
+
+2. Relational Operators
+* Relational Operators are used to compare values. It results in true or false. Expression containing Relation Operator is called as Relational Expression.
+```
+// WAP to demonstrate Relational Operators.
+import java.lang.*;
+class Relational
+{
+    public static void main(String args[ ])
+    {
+        System.out.println(“Result 1 = “ + (4<9));
+        System.out.println(“Result 2 = “ + (9<=9));
+        System.out.println(“Result 3 = “ + (4>9));
+        System.out.println(“Result 4 = “ + (4>=9));
+        System.out.println(“Result 5 = “ + (9==7+2));
+        System.out.println(“Result 6 = “ + (9!=8));
+    }
+}
+// Output: C:\> javac Relational.java
+// C:\> java Relational
+// Result 1 = true
+// Result 2 = true
+// Result 3 = false
+// Result 4 = false
+// Result 5 = true
+// Result 6 = true
+```
+
+3. Logical Operators
+* Logical Operators are used to combine two or more Relational Expressions. It results in true or false. Expression containing Logical Operator is called as Logical Expression or Compound Relational Expression.
+```
+// WAP to demonstrate Logical Operators.
+import java.lang.*;
+class Logical
+{
+    public static void main(String args[ ])
+    {
+        System.out.println(“Result 1 = “ + (7> 6 && 7 < 10));
+        System.out.println(“Result 2 = “ + (7 < 6 && 7 < 10));
+        System.out.println(“Result 3 = “ + (7 < 6 || 7 < 10));
+        System.out.println(“Result 4 = “ + (7 < 6 || 7 > 10));
+        System.out.println(“Result 5 = “ + !(7>6));
+    }
+}
+// Output: C:\> javac Logical.java
+// C:\> java Logical
+// Result 1 = true
+// Result 2 = false
+// Result 3 = true
+// Result 4 = false
+// Result 5 = false
+```
+
+4. Assignment Operator
+
+* It is used to assign (store) the value on the right to the variable on left of ’=’ sign.
+* Syntax: variable = expression;
+* Ex: c = a + b, here result of a + b will be assigned to c.
+
+Shorthand assignment operators:
+* Java also has shorthand assignment operators as follows:
+* Syntax: variable op= expression;
+* Example :- a = a + 1 will become a += 1.
+
+5. Increment and Decrement Operators
+* Increment operator ’++’ is use to increase the value of operand by 1 and decrement operator ’- -’ is used to decrease the value of operand by 1.
+* Syntax: variable ++ OR ++variable OR variable-- OR --variable
+
+* Suppose, m=5
+m++ = 6 and ++m = 6 m-- = 4 and --m = 4
+So, m++ (postfix) and ++m (prefix) results similarly when they form the statements independently.
+Difference between postfix and prefix:
+Difference 1: Suppose, m=5
+y = ++m; Result: y = 6 and m=6
+y = m++; Result: y = 5 and m=6
+y = --m; Result: y = 4 and m=4
+y = m--; Result: y = 5 and m=4
+So, a prefix operator first adds 1 to the operand and then the result is assigned to the variable on left. On the other hand, a postfix operator first assigns the value to the variable on left and then increments the operand.
+
+* Difference 2: Suppose, m=5
+System.out.println(++m); Result: 6
+System.out.println(m++); Result: 5
+
+```
+// WAP to demonstrate Increment and Decrement Operators.
+import java.lang.*;
+class IncrDecr
+{
+    public static void main(String args[ ])
+    {
+        int m = 10, n = 20;
+        System.out.println(“Value of m = “ + ++m);
+        System.out.println(“Value of n = “ + n++);
+        System.out.println(“Value of m = “ + m);
+        System.out.println(“Value of n = “ + n);
+    }
+}
+// Output: C:\> javac IncrDecr.java
+// C:\> java IncrDecr
+// Value of m = 11
+// Value of n = 20
+// Value of m = 11
+// Value of n = 21
+```
+6. Conditional Operator
+* A ternary operator pair ’? :’ in C is called as Conditional Operator. Expression containing Conditional Operator is called as Conditional Expression. It can be nested.
+* Syntax: variable = exp1 ? exp2 : exp3;
+
+* In above syntax, exp1 is always relational or logical expression. exp1 is calculated first and it results in true or false. If it is true exp2 is evaluated and that becomes the value of the variable, if not, exp3 is evaluated and that becomes the value of the variable.
+* Ex: a = 10;
+b = 15;
+x = (a > b) ?a : b;
+Here, x = b i.e. x = 15
+Note: Same can be achieved by if—else statement:
+if(a > b)
+x = a;
+else
+x = b;
