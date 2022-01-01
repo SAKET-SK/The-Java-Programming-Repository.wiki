@@ -705,3 +705,130 @@ if(a > b)
 x = a;
 else
 x = b;
+
+```
+// WAP to find greatest of three numbers using Nested Conditional Operator.
+import java.lang.*;
+class CO
+{
+    public static void main(String args[ ])
+    {
+        int a = Integer.parseInt(args[0]);
+        int b = Integer.parseInt(args[1]);
+        int c = Integer.parseInt(args[2]);
+        int max = (a>b) ? (a>c ? a : c) : (b>c ? b : c);
+        System.out.println(“Greatest = “ + max);
+    }
+}
+// Output: C:\> javac CO.java
+// C:\> java CO 15 12 18
+// Greatest 18
+```
+7. Bitwise Operators:
+* Bitwise Operators are used to perform operations on individual bits. Bitwise Operators can operate upon int and char but not on float and double. Expression containing Bitwise Operator is called as Bitwise Expression.
+
+* One’s Complement:
+It converts 1 to 0 and 0 to 1.
+Ex: If a = 11010111 then ~a = 00101000
+
+* Bitwise Operators:
+* Left Shift Operator:
+The left shift operator is represented by <<. It shifts each bit to the left by specified number of position. Left shift by 1 is having the effect of multiplication by 2; left shift by 2 is having the effect of multiplication by 4, and so on.
+Ex: If variable a= 00010101, then, a<< 1 results in 00101010 and a>> 2 results in 01010100.
+
+* Right Shift Operator:
+The right shift operator is represented by >>. It shifts each bit to the right by specified number of position. Right shift by 1 is having the effect of integer division by 2, right shift by 2 is having the effect of integer division by 4, and so on.
+Ex: If variable a = 11010111, then, a>> 1 results in 01101011 and a>> 2 results in00110101.
+
+* Right Shift with Zero Fill:
+The >> operator preserves the leftmost bits. The leftmost bits are filled with the previous content. This is to do with sign extension. In this case there is a 1 at the left and it is preserved. If you do not want to keep the 1 to the left, use >>> operator which shifts 0’s into the leftmost bits.
+
+```
+// WAP to demonstrate Bitwise Operators.
+class Bitwise
+{
+    public static void main(String args[])
+    {
+        int a = 60; // 60 = 0011 1100
+        int b = 13; // 13 = 0000 1101
+        int c;
+        c = ~a; // -61 = 1100 0011
+        System.out.println("~a=" + c);
+        c = a & b; // 12 = 0000 1100
+        System.out.println("a&b=" + c);
+        c = a | b; // 61 = 0011 1101
+        System.out.println("a|b=" + c);
+        c = a ^ b; // 49 = 0011 0001
+        System.out.println("a^b=" + c);
+        c = a << 2; // 240 = 1111 0000
+        System.out.println("a<<2=" + c);
+        c = a >> 2; // 15 = 1111
+        System.out.println("a>>2=" + c);
+        c = a >>> 2; // 15 = 0000 1111
+        System.out.println("a>>>2=" + c);
+    }
+}
+// Output: C:\> javac Bitwise.java
+// C:\> java Bitwise
+// ~a = -61
+// a&b=12
+// a|b=61
+// a^b=49
+// a<<2=240
+// a>>2=15
+// a>>>2=15
+```
+8. Special Operators:
+* Instanceof of Operator:
+It is an object reference operator and return true if the object on the left hand side is an instance of the class given on the right hand side. This operator allows us to determine whether the object belongs to a particular class or not.
+* Ex: person instanceof student;
+It is true if person object belongs to the student class; otherwise it’s false.
+```
+// WAP to demonstrate Instanceof Operator.
+class Instance
+{
+    public static void main(String args[])
+    {
+        String s1 = “Hello”;
+        String s2 = null;
+        System.out.println(“Res1 = “ + (s1 instanceof java.lang.String) );
+        System.out.println(“Res2 = “ + (s2 instanceof java.lang.String) );
+    }
+}
+// Output: C:\> javac Instance.java
+// C:\> java Instance
+// Res1=true
+// Res2=false
+```
+* Dot Operator (.):
+It is used to access the instance variables and methods of class objects.
+* Ex: person.age // Reference to the variable age
+person.salary ( ) // Reference to the method salary ()
+It is also used to access classes and sub-packages from a package.
+
+***
+## Decision making and looping
+* When some statements need to be repeated we can use looping control structure.
+* Types of loops:
+1. Entry Control Loops
+2. Exit Control Loops
+* Entry Controlled Loops:
+In this type of loops condition is tested before getting entry inside the loop body. Body of the loop keeps on executing till the condition is true. Once the condition becomes false loop get stop. In this type of loop if the condition becomes false at very first time body of the loop does not executed once also.
+Example: while and for loop.
+* Exit Controlled Loops:
+In this type of loops condition is tested after body of the loop. Body of the loop keeps on executing till the condition is true. Once the condition becomes false loop get stop. In this type of loop body of the loop executes at least once even if the condition is false at very first time.
+Example: do---while loop.
+
+* While Loop:
+Description: It is entry controlled loop. The loop gets iterate till the given condition is true. Once the condition becomes false loop gets stop. In it if the condition becomes false at very first time body of the loop does not executed once also.
+
+* Do While Loop:
+Description: It is exit controlled loop. In it condition is tested while exiting from the loop. Loop keeps executing till the condition is true. Once the condition becomes false loop stops. In it body of the loop executes at least once even if the condition becomes false at very first time.
+
+* For Loop:
+Description: It is entry controlled loop. It is compact version of while loop. In for loop initialization, test condition and increment / decrement are written on same line. Execution of for loop is as follows:
+i. Initialization of loop control variable.
+ii. Test condition.
+iii. Body of the loop.
+iv. Increment or decrement of loop control variable.
+Here, steps ii to iv keeps on repeating till the condition is true. Once the condition becomes false loop get stop.
