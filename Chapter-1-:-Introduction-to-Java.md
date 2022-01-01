@@ -832,3 +832,49 @@ ii. Test condition.
 iii. Body of the loop.
 iv. Increment or decrement of loop control variable.
 Here, steps ii to iv keeps on repeating till the condition is true. Once the condition becomes false loop get stop.
+
+* Nested Loops:
+Description: When one for loop is put inside another loop it is called as nested loops. In nesting inner loop executes entirely for one iteration of outer loop, so inner loop executes more number of times as compared to outer loop. Nesting of while, do-while and for loop is possible.
+
+* Enhanced For Loop / For Each Loop:
+Enhanced for loop / for each loop is an extended language feature introduced with Java J2SE 5.0 release.
+This feature is useful to retrieve the array elements efficiently rather than using array indexes.
+We can also use this feature to eliminate the iterators in for loop and to retrieve the elements from collection.
+So, it is use to track the elements of an array efficiently.
+```
+// Program For Enhanced For Loop / For Each Loop
+class ForDemoEnh
+{
+    public static void main(String args[])
+    {
+        int ary[]={30,10,60,70,40};
+        for(int i : ary) /* for(int i=0;i<=4;i++) */
+        {
+            if(i<50) /* if(ary[i]<50) */
+            {
+                System.out.println(i); /* S.o.p(ary[i]) */
+            }
+        }
+    }
+}
+// Output: 30
+// 10
+// 40
+```
+* Jumps In Loops:
+Sometimes, when executing a loop we may need to exit the loop or to skip a part of the loop as soon as certain condition occurs.
+For example, if we want to search a given name from the list of 100 names. A program loop should be written to repeat 100 times, but as soon as desired name is found we should terminate the loop.
+To support above things, Java permits a jump from one statement to the end or beginning of a loop as well as a jump out of a loop using break and continue statement.
+Java also support labeled break and continue statement to jump from nested loops.
+
+* Break Statement:
+* Simple break:
+The simple break statement is used to early exit from loop, switch or any other block. It can jump outside of the loop in which it is written. It cannot jump outside of more than one loop at a time. Behavior of simple break is shown in figure. It is generally associated with if statement.
+* Labeled break:
+The labeled break statement is used to jump outside of the nested loops. It can jump outside of more than one nested loop at a time. Behavior of labeled break is shown below. It is generally associated with if statement.
+
+* Continue Statement:
+* Simple continue:
+The simple continue statement is used to transfer the control to the beginning of the loop. Whenever continue statement is encountered remaining part of the loop will be skipped and control immediately transfer to the beginning of the loop. It can skip / continue only one loop in which it is written. Behavior of continue is shown in fig. It is generally associated with if statement.
+* Labeled continue:
+The labeled continue statement is used to transfer the control to the beginning of the nested loops. It can skip / continue any specified nested loop. Behavior of labeled continue is shown below. It is generally associated with if statement.
