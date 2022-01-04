@@ -204,3 +204,304 @@ class Program1
     }
 }
 ```
+
+***
+
+## Constructors:
+* We have seen previously that, object can be initialize in two ways:
+1. Use dot operator to assign values to instance variables individually.
+2. Use member functions / methods to initialize the instance variables.
+* But both of these approaches are tedious. Simple solution for the above problem is to use constructor.
+* Constructor is special member function which initializes an object when it is created. It is known as automatic initialization of object.
+* Constructor is called automatically whenever an object of its class is created.
+* It is called constructor because it constructs the values of data members of the class.
+
+## Characteristics / Properties of Constructor:
+* Constructor name is same as that of class name.
+* Constructors are called automatically when objects are created.
+* Constructor does not have return type, not even void, and they cannot return values.
+* Constructor cannot be inherited, though a derived class can call the base class constructor.
+* We cannot refer to their address.
+* Constructors make implicit calls to new when memory allocation is required.
+
+## Advantages of Constructor:
+* They are invoked automatically when the objects are created, so programmers need not to worry about calling constructor.
+* It initializes the objects at run time while declaring it. So exact required memory will be allocated.
+* It brings Class closer to built-in data type.
+
+## Is it mandatory (compulsory) to use constructor in a class?
+No, it’s not mandatory to use constructor in a class. When constructor is declared for a class, initialization of class objects becomes compulsory.
+
+* Types of Constructors:
+There are basically two types of constructors:
+1. Default Constructor
+2. Parameterized Constructor
+3. Implicit Constructor
+4. Explicit Constructor
+
+## Default Constructor:
+* Constructor that accepts no parameters is called as default constructor.
+```
+class Sample
+{
+    int m,n;
+    Sample() // Default Constructor
+    {
+        m=n=0;
+    }
+};
+```
+* If no such a constructor is defined then the compiler supplies a default constructor.
+* Here a statement: Sample sobj = new Sample( );invokes (call) the default constructor.
+```
+// Program to demonstrate default constructor.
+class Rectangle
+{
+    int len,bre;
+    void Rectangle()
+    {
+        len = 10;
+        bre = 8;
+    }
+}
+void display()
+{
+    System.out.println(“Area = “ + len*bre);
+}
+class DefaultCon
+{
+    public static void main(String args[ ])
+    {
+        Rectangle r = new Rectangle ( ); // call default constructor
+        r.display( );
+    }
+}
+// Area = 80
+```
+## Parameterized Constructor:
+* Constructor that accepts parameters is called as parameterized constructor.
+```
+class sample
+{
+int m,n;
+sample (int x, int y) // Parameterized Constructor
+{
+m=x;
+n=y;
+}
+};
+```
+* While creating objects we must pass one or more parameters in order to invoke this constructor.
+* Above constructor can be invoked (call) as: samplesiobj = new sample(10,20);
+```
+// Program to demonstrate parameterized constructor.
+class Rectangle
+{
+    int len,bre;
+    void Rectangle(int l, int b)
+    {
+        len= l;
+        bre = b;
+    }
+    void display()
+    {
+        System.out.println(“Area = “ + len*bre);
+    }
+}
+class ParaCon
+{
+    public static void main(String args[ ])
+    {
+        Rectangle r = new Rectangle (20, 15); // call parameterized constructor
+        r.display( );
+    }
+}
+// Output: Area = 300
+```
+## Implicit Constructor:
+* If programmer does not write any constructor, JVM or the java tool may provide the default constructor automatically. Such a constructor which is not coded by programmer is called as implicit constructor.
+
+## Explicit Constructor:
+* The constructor which is explicitly written by the programmer is called as explicit constructor.
+
+## Constructors Overloading:
+* Using more than one constructor in a class with different parameter list is called as multiple constructors in a class or constructor overloading.
+* Proper constructor will be invoked based on parameters pass at the time of object declaration.
+```
+// Program to demonstrate constructor overloading.
+class Area
+{
+    int len,bre;
+    Area()
+    {
+        len=12;
+        bre=8;
+    }
+    Area(int l)
+    {
+        len=bre=l;
+    }
+    Area(int l,int b)
+    {
+        len=l;
+        bre=b;
+    }
+    void display()
+    {
+        System.out.println("Area = " + len*bre);
+    }
+}
+class ConsOverload
+{
+    public static void main(String args[])
+    {
+        Area a1=new Area();
+        a1.display();
+        Area a2=new Area(7);
+        a2.display();
+        Area a3=new Area(20,15);
+        a3.display();
+    }
+}
+// Output: Area = 96
+// Area = 49
+// Area = 300
+```
+
+***
+
+## 'this' keyword
+* When instance method or constructor is called by an object, then this pointer is used to point the current object under reference.
+* The members of the current object like instance variables, methods and constructors can be referred by using this pointer.
+Use of this with constructor:
+* Keyword this can be used within a constructor to call another constructor or nested constructor.
+* In following program, class contains a set of constructors. Each constructor initializes some or all of the Cube’s member variables. Constructors provide a default value for any member variable whose initial value is not provided by an argument.
+* Compiler first determines which constructor to call, based on the number and type of arguments.
+```
+// Program to demonstrate use of this with constructor.
+class Cube
+{
+    int length, breadth, height ;
+    public int printVolume( )
+    {
+        System.out.println (“Volume = “ + length * breadth * height );
+    }
+    Cube()
+    {
+        this(10, 10);
+        System.out.println("Finished with Default Constructor");
+    }
+    Cube(int l, int b)
+    {
+        this(l, b, 10);
+        System.out.println("Finished with Parametrized Constructor having 2 params");
+    }
+    Cube(int l, int b, int h)
+    {
+        length = l;
+        breadth = b;
+        height = h;
+        System.out.println("Finished with Parametrized Constructor having 3 params");
+    }
+    public static void main(String[] args)
+    {
+        Cube cubeObj1, cubeObj2;
+        cubeObj1 = new Cube();
+        cubeObj2 = new Cube(10, 20, 30);
+        cubeObj1.printVolume();
+        cubeObj2.printVolume();
+    }
+}
+// Output: Finished with Parametrized Constructor having 3 params
+// Finished with Parametrized Constructor having 2 params
+// Finished with Default Constructor
+// Finished with Parametrized Constructor having 3 params
+// Volume = 1000
+// Volume = 6000
+```
+## Method Overloading:
+* Using same function name more than once in a class having different parameter list is called as method overloading.
+* The difference may either in the number or types of parameters.
+* Proper method will be invoked based on arguments pass at the time of function call.
+* Java supports polymorphism through method overloading – “one interface, multiple methods”.
+* Method overloading is used when objects are required to perform similar tasks but using different input parameters.
+```
+// Program to demonstrate constructor overloading.
+Class Area
+{
+    int len,bre;
+    void getVal()
+    {
+        len=12;
+        bre=8;
+    }
+    void getVal(int l)
+    {
+        len=bre=l;
+    }
+    void getVal(int l,int b)
+    {
+        len=l;
+        bre=b;
+    }
+    void display()
+    {
+        System.out.println(“Area = “ + len*bre);
+    }
+}
+class ConsOverload
+{
+    public static void main(String args[])
+    {
+        Area a1=new Area();
+        a1.getVal();
+        a1.display();
+        Area a2=new Area();
+        a2.getVal(7);
+        a2.display();
+        Area a3=new Area();
+        a3.getVal(20,15);
+        a3.display();
+    }
+}
+// Output: Area = 96
+// Area = 49
+// Area = 300
+```
+## Nesting of Methods:
+* We need to use object and dot operator to call method of the class.
+* A method can be called inside the body of another method of the same class. In this there is no need to use object and dot operator to call the method. It is known as nesting of methods.
+
+```
+// Program to demonstrate nesting of methods.
+class Nesting 
+{ 
+    int m,n; 
+    Nesting(int x,int y) 
+    { 
+        m=x; 
+        n=y; 
+    } 
+    int largest() 
+    { 
+        if(m>=n) 
+            return(m); 
+        else 
+            return(n); 
+    } 
+    void display() 
+    { 
+        int large=largest(); // nesting of methods 
+        System.out.println("Largest Value="+large); 
+    } 
+} 
+class NestingTest 
+{ 
+    public static void main(String args[])
+    { 
+        Nesting n=new Nesting(50,40); 
+        n.display(); 
+    } 
+} 
+// Output: Largest Value = 50
+```
