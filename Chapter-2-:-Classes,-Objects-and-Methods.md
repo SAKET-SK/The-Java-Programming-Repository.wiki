@@ -582,3 +582,146 @@ A subclass constructor is used to construct the instance variables of both the s
 1. Super may only be used within a subclass constructor method.
 2. The call to superclass constructor must appear as the first statement within the subclass constructor.
 3. The parameters in the super call must match the order and type of the instance variable declared in the superclass.
+
+* Multilevel Inheritance:
+The mechanism of deriving a class from another derived class is called as multilevel inheritance.
+Syntax: 
+```
+class B extends A
+{
+Body of B class;
+}
+class C extends B
+{
+Body of C class;
+}
+```
+```
+// WAP to implement Multilevel Inheritance.
+class Student
+{
+    int rollno;
+    String name;
+    void get(int r, String n)
+    {
+        rollno = r;
+        name = n;
+    }
+    void put()
+    {
+        System.out.println("Roll Number : "+rollno);
+        System.out.println("Name : "+name);
+    }
+}
+class Sports extends Student
+{
+    int sport_marks;
+    void accept(int s)
+    {
+        sport_marks = s;
+    }
+    void display()
+    {
+        System.out.println(“Sports Marks : “+sport_marks);
+    }
+}
+class Exam extends Sports
+{
+    double percent;
+    void input(double p)
+    {
+        percent = p;
+    }
+    void output()
+    {
+        put();
+        display();
+        System.out.println("Percentage : "+percent);
+    }
+}
+class Inheritance3
+{
+    public static void main(String args[])
+    {
+        Exam e = new Exam();
+        e.get(15,"Disha");
+        e.accept(6);
+        e.input(89.25);
+        e.output();
+    }
+}
+// Output: Roll Number : 15
+// Name : Disha
+// Sport Marks : 6
+// Percentage: 89.25
+```
+* Hierarchical Inheritance:
+The mechanism of deriving more than one derived classes from a single base class is called as hierarchical inheritance.
+* Syntax: 
+```
+class B extends A
+{
+Body of B class;
+}
+class C extends A
+{
+Body of C class;
+}
+class D extends A
+{
+Body of D class;
+}
+```
+```
+// WAP to implement Hierarchical Inheritance.
+class A
+{
+    int x;
+    void get()
+    {
+        x=10;
+    }
+}
+class B extends A
+{
+    int p;
+    void calculate()
+    {
+        p=15;
+        System.out.println("Result B = " + p*x);
+    }
+}
+class C extends A
+{
+    int q;
+    void calculate()
+    {
+        q=25;
+        System.out.println("Result C = " + q*x);
+    }
+}
+class D extends A
+{
+    int r;
+    void calculate()
+    {
+        r=35;
+        System.out.println("Result D = " + r*x);
+    }
+}
+class Inheritance4
+{
+    public static void main(String args[])
+    {
+        B bobj = new B( );
+        C cobj = new C( );
+        D dobj = new D( );
+        bobj.calculate();
+        cobj.calculate();
+        dobj.calculate();
+    }
+}
+// Output: Result B = 150
+// Result C = 250
+// Result D = 350
+```
