@@ -505,3 +505,80 @@ class NestingTest
 } 
 // Output: Largest Value = 50
 ```
+## Inheritance:
+* The mechanism of deriving new class from existing class is called as Inheritance.
+* The existing class is called as Base or Super class and new class is called as Derived or Sub class.
+* In inheritance we can allow sub class to inherit some or all of the features of super class and add its own unique elements.
+* Inheritance yields reusability, so it reduces development time and increases.
+* Types of Inheritance:
+1. Single Inheritance: A derived class with only one base class is called as single inheritance.
+2. Multiple Inheritance: The mechanism of deriving a single class from multiple (more than one) base classes is called as multiple inheritance.
+3. Hierarchical Inheritance: The mechanism of deriving more than one derived classes from a single base class is called as hierarchical inheritance.
+4. Multilevel Inheritance: The mechanism of deriving a class from another derived class is called as multilevel inheritance.
+5. Hybrid Inheritance: The combination of more than one types of inheritance is called as hybrid inheritance.
+Note: Java does not support multiple inheritance.
+
+* Advantages of Inheritance:
+1. Inheritance eliminates duplicate code in a program, thus provides idea of reusability.
+2. Inheritance reduces the development time.
+3.Inheritance increases the productivity and reliability.
+4. Inheritance results in a better and smaller organization of code.
+5. Inheritance makes application program more flexible to change.
+
+* Single Inheritance:
+A derived class with only one base class is called as single inheritance.
+```
+Syntax: class SubClassname extends SuperClassName
+{
+Body of sub class;
+}
+```
+* Inheritance increases modularity.
+```
+// WAP to implement Single Inheritance, Use Constructors.
+class Student
+{
+    int rollno;
+    String name;
+    Student(int r, String n)
+    {
+        rollno = r;
+        name = n;
+    }
+    void put()
+    {
+        System.out.println("Roll Number : "+rollno);
+        System.out.println("Name : "+name);
+    }
+}
+class Exam extends Student
+{
+    double percent;
+    Exam(int r, String n, double p)
+    {
+        super(r, n);
+        percent = p;
+    }
+    void output()
+    {
+        put();
+        System.out.println("Percentage : "+percent);
+    }
+}
+class Inheritance2
+{
+    public static void main(String args[])
+    {
+        Exam e = new Exam(15, “Disha”, 89.25);
+        e.output();
+    }
+}
+// Output: Roll Number : 15
+// Name : Disha
+// Percentage: 89.25
+```
+* Subclass Constructor:
+A subclass constructor is used to construct the instance variables of both the subclass and the superclass. The subclass constructor uses the keyword super to invoke the constructor method of the superclass. The keyword super is used subject to the following conditions:
+1. Super may only be used within a subclass constructor method.
+2. The call to superclass constructor must appear as the first statement within the subclass constructor.
+3. The parameters in the super call must match the order and type of the instance variable declared in the superclass.
