@@ -803,3 +803,316 @@ class SubClass extends SuperClass
 // Output: Show of super class
 // Show of sub class
 ```
+## Constructor Execution
+* In the class hierarchy, constructors are called in order of derivation, from super class to sub class.
+* Since super() must be the first statement executed in a subclass constructor, this order is same weather super() is used or not.
+* If super() is not used, then default or parameter less constructor of each super class will be executed.
+```
+class A
+{
+    A()
+    {
+        System.out.println(“Inside A’s Constructor”);
+    }
+}
+class B extends A
+{
+    B()
+    {
+        System.out.println(“Inside B’s Constructor”);
+    }
+}
+class C extends B
+{
+    C()
+    {
+        System.out.println(“Inside C’s Constructor”);
+    }
+}
+class ConstExec
+{
+    Public static void main(String args[])
+    {
+        C cobj = new C();
+    }
+}
+// Output: Inside A’s Constructor
+// Inside B’s Constructor
+// Inside C’s Constructor
+```
+## Method Overriding:
+* When a method in a subclass has the same name and type signature as a method in its superclass, then it is called as method overriding.
+* When an overridden method is called from within a subclass, it will always refer to the subclass method. The superclass method will be hidden.
+* Which function to call is depending on type of object used? If we use base class object then member function of base class get called, but if we use derived class object then member function of derived class get called.
+```
+// Program to demonstrate method overriding.
+class BC
+{
+    void show()
+    {
+        System.out.println("Base Class Show");
+    }
+};
+class DC extends BC
+{ 
+    void show()
+    {
+        System.out.println("Derived Class Show");
+    }
+};
+class MOverride
+{
+    public static void main(String args[])
+    {
+        BC bobj=new BC();
+        DC dobj=new DC();
+        bobj.show(); // calls base class show()
+        dobj.show(); // calls derived class show()
+    }
+}
+// Output: Base Class Show
+// Derived Class Show
+```
+## Final Keyword
+* To declare constant / named constant
+* A variable can be declared as final, so its value cannot be modified. We must initialize a final variable when it is declared.
+* We must write down final variable name as all uppercase letters.
+* Variables declared as final do not occupy memory on a per-instance basis. Thus, a finalvariable is a constant.
+* Example: `final int PASSCRITERIA = 40;`
+`final float PI = 3.14f;`
+
+* Use of final with Inheritance:
+1. To prevent method overriding:
+2. To prevent a method from overriding, specify final as a modifier at the start of its declaration.
+3. Methods declared as final cannot be overridden.
+```
+class A
+{
+    final void meth()
+    {
+        System.out.println("This is a final method.");
+    }
+}
+class B extends A
+{
+    void meth()
+    {
+        // ERROR! Can't override.
+        System.out.println("Illegal!");
+    }
+}
+```
+* Because meth( ) is declared as final, it cannot be overridden in B. If we try, a compile-time error will result.
+* Methods declared as final can provide a performance enhancement. Compiler is free to inline call to them because they will not be overridden by a subclass. So it reduces overhead.
+* Since final methods cannot be overridden, a callto it can be resolved at compile time. This is called early binding.
+
+Using final to Prevent Inheritance:
+* Keyword final can be used to prevent a class from being inherited. To do this, precede the
+* Declaring a class as final implicitly declares all of its methods as final.
+* It is illegal to declare a class as both abstract and final, as it is opposite concepts.
+```
+final class A
+{
+    // ...
+}
+// The following class is illegal.
+class B extends A
+{
+    // ERROR! Can't subclass A
+}
+```
+* It is illegal for B to inherit A since A is declared as final.
+
+***
+## Abstract Classes and Methods:
+* Sometimes we want to define a superclass that declares the structure of a given abstraction without providing a complete implementation of every method.
+* That is, sometimes we want to create a superclass that only defines a generalized form that will be shared by all of its subclasses, and each subclass will fill in the required details. Such a class is called as Abstract Class.
+* When class contains one or more abstract methods, it must be declared as abstract class.
+* We cannot create objects of the abstract class.
+```
+// Abstract Class
+abstract class ClassName
+{
+    // Body of abstract class
+}
+```
+* By declaring methods as abstract it becomes compulsory for subclass to override that method.
+* If subclass does not override abstract method of superclass then subclass also becomes abstract.
+* These methods are sometimes referred to as subclasser responsibility because they have no implementation specified in the superclass.
+* We cannot declare abstract constructor or static methods.
+* If any method of the class is abstract then that class must also be declared as abstract. If a class contains an abstract method, the class must be abstract as well.
+```
+// Abstract Method
+abstract return_type method_name(parameter-list)
+{
+    // Body of abstract method
+}
+```
+```
+// Abstract Method and Class.
+abstract class Base
+{
+    abstract void show();
+}
+class Derived extends Base
+{
+    void show()
+    {
+        System.out.println("Derived class show");
+    }
+}
+class AbstractCls
+{
+    public static void main(String args[])
+    {
+        Derived d = new Derived();
+        d.show();
+    }
+}
+// Output: Derived class show
+```
+## Static Members:
+* A data member or member function of a class can be made static by using static keyword.
+* Static variables are also known as class variables.
+* Static member function can be called before creating any object of that class.
+
+Characteristics:
+1. It initializes to zero when the first object of class is created. Other initialization is not permitted.
+2. A static members can be accessed using the class name instead of its objects as:
+`class-name . variable;`
+`class-name . function-name ();`
+3. Only one copy of static member is created for the entire class and is shared by all objects of that class.
+4. They are global in scope and its lifetime is the entire program.
+5. Static variables are normally used to maintain values common to the entire class.
+6. Static member function can have access to only other static members (functions & variables).
+7. A static member function cannot refer to this or super in any way.
+
+* When to declare a member of a class static?
+When we want to maintain values common to the entire class then we declare member of a class as a static.
+
+```
+class student
+{
+    static int passcriteria;
+    int percentage;
+};
+```
+* Here, passing criteria remains same for all students so it is declared as a static. But percentage for every student may be different so percentage is non-static.
+```
+// Demonstrate static variables, methods, and blocks.
+class MathOperation
+{
+    static float mul(int a, int b)
+    {
+        System.out.println(“Multiplication = “ + a*b);
+    }
+}
+class MathApplication
+{
+    public static void main(String args[])
+    {
+        MathOperation.mul(10,8); // called using class name
+    }
+}
+// Output: Multiplication = 80
+```
+## Nested and Inner Classes:
+* It is possible to define a class within another class; such classes are known as nested classes.
+* The scope of a nested class is bounded by the scope of its enclosing class. Thus, if class B is defined within class A, then B is known to A, but not outside of A.
+* A nested class has access to the members, including private members, of the class in which it is nested. However, the enclosing class does not have access to the members of the nested class.
+* There are two types of nested classes:
+1. Static
+2. Non-static
+* Static nested class is one which has the static modifier applied. Because it is static, it must access the members of its enclosing class through an object. That is, it cannot refer to members of its enclosing class directly. Because of this restriction, static nested classes are seldom used.
+* Inner class is a non-static nested class. It has access to all of the variables and methods of its outer class directly in the same way that other non-static members of the outer class do. Thus, an inner class is fully within the scope of its enclosing class.
+```
+class A
+{
+    -------
+    class B
+    {
+        -------
+    }
+    -------
+}
+```
+* Local inner class is declared within the body of a method.
+* Anonymous inner class is declared within the body of a method without naming it.
+
+Reason for using the nested classes:
+1. Logical grouping of the classes
+2. Increased encapsulation
+3. More readable, maintainable code
+
+## Dynamic Method Dispatch:
+* Dynamic method dispatch is the mechanism by which a call to an overridden method is resolved at run time, rather than compile time. It is use to achieve run-time polymorphism.
+* In Java, a superclass reference variable can refer to a subclass object. Java uses this concept to resolve calls to overridden methods at run time.
+* When an overridden method is called using a superclass reference, Java determines which version of the method to execute based upon type of the object referred at the time of the call.
+* When different types of objects are referred, different versions of an overridden method will be called. In other words, it is the type of the object being referred to (not the type of the reference variable) that determines which version of an overridden method will be executed.
+```
+// Dynamic Method Dispatch
+class A
+{
+    Void callme()
+    {
+        System.out.println("Inside A's callme method");
+    }
+}
+class B extends A
+{
+    Void callme()
+    {
+        System.out.println("Inside B's callme method");
+    }
+}
+class C extends A
+{
+    Void callme()
+    {
+        System.out.println("Inside C's callme method");
+    }
+}
+class Dispatch
+{
+    public static void main(String args[])
+    {
+        A a = new A(); // object of type A
+        B b = new B(); // object of type B
+        C c = new C(); // object of type C
+        A r; // obtain a reference of type A
+        r = a; // r refers to an A object
+        r.callme(); // calls A's version of callme
+        r = b; // r refers to a B object
+        r.callme(); // calls B's version of callme
+        r = c; // r refers to a C object
+        r.callme(); // calls C's version of callme
+    }
+}
+// Output: Inside A’s callme method
+// Inside B’s callme method
+// Inside C’s callme method
+```
+## Garbage Collection:
+* Objects are dynamically allocated by using the new operator, but how such objects are destroyed and their memory released for reuse?
+* In some languages, such as C++, dynamically allocated objects must be manually released by use of a delete operator.
+* Java handles de-allocation of objects automatically. This technique is called garbage collection.
+* When no references to an object exist, that object is considered to be no longer needed, and the memory occupied by the object can be reclaimed.
+* There is no explicit need to destroy objects as in C++.
+* Garbage collection only occurs sporadically during the execution of your program.
+* Furthermore, different Java run-time implementations will take different approaches to garbage collection.
+
+## Finalize ( ) Method:
+* Object may need to perform some action when it is destroyed. For example, if an object is holding some non-Java resource such as a file handle or window character font, then we might want to free these resources before an object is destroyed. To handle such situations, Java provides a mechanism called finalization.
+* Finalization can define specific actions that will occur when an object is just about to be deleted by the garbage collector.
+* To add a finalizer to a class, we simply define the finalize( ) method. The Java run time calls that method whenever it is about to delete an object of that class.
+* Inside the finalize( ) method we will specify those actions that must be performed before an object is destroyed.
+* The garbage collector runs periodically, checking for objects that are no longer needed. Right before an object is deleted, the Java run time calls the finalize( ) method on the object.
+```
+General form of finalize( ): 
+protected void finalize( )
+{
+    // finalization code here
+}
+```
+* Here, the keyword protected ensures that finalize( ) cannot be accessed outside its class.
+* Finalize( ) is not called when an object goes out-of-scope, this means we cannot know when finalize( ) will be executed. Therefore our program should provide other ways of releasing system resources, etc; used by the object. It must not rely on finalize( ) for normal program operation.
