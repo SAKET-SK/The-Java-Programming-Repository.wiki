@@ -725,3 +725,81 @@ class Inheritance4
 // Result C = 250
 // Result D = 350
 ```
+## Super Keyword
+* We can use super keyword for two purpose as follows:
+1. To call Super Class constructor from Derived Class:
+* Sub Class constructor can call Super Class constructor as follows:
+`super(); or super(parameter_list);`
+* First form is used to call default constructor of super class where as second form is used to call parameterized constructor of super class.
+* If super class is having no-argument constructor then it is not necessary to use super keyword in sub class constructor, in such case compiler automatically inserts a call to the no-argument constructor of super class.
+* If super class is having parameterized constructor then it is compulsory for derived class constructor to have super keyword with proper parameters to call super class constructor, otherwise compile-time error will generate.
+* Object is the highest level super class of Java, if subclass constructor invokes super class constructor, either explicitly or implicitly there will be whole chain of constructors called. It is called constructor chaining.
+```
+// Program to demonstrate use of super to call super class constructor.
+class Student
+{
+    int rollno;
+    String name;
+    Student(int r, String n)
+    {
+        rollno = r;
+        name = n;
+    }
+    void put()
+    {
+        System.out.println("Roll Number : "+rollno);
+        System.out.println("Name : "+name);
+    }
+}
+class Exam extends Student
+{
+    double percent;
+    Exam(int r, String n, double p)
+    {
+        super(r, n);
+        percent = p;
+    }
+    void output()
+    {
+        put();
+        System.out.println("Percentage : "+percent);
+    }
+}
+class Inheritance2
+{
+    public static void main(String args[])
+    {
+        Exam e = new Exam(15, “Disha”, 89.25);
+        e.output();
+    }
+}
+// Output: Roll Number: 15
+// Name: Disha
+// Percentage: 89.25
+```
+2. To Access SuperClass Members:
+* We can access members of super class that has been hidden (overridden) by the members of subclass. super.member;
+```
+class SuperClass
+{
+    void show()
+    {
+        System.out.println(“Show of super class”);
+    }
+}
+class SubClass extends SuperClass
+{
+    void show()
+    {
+        super.show(); // call show() of super class
+        System.out.println(“Show of sub class”);
+    }
+    public static void main(String args[])
+    {
+        SubClass s=new SubClass();
+        s.show(); // call show() of sub class
+    }
+}
+// Output: Show of super class
+// Show of sub class
+```
