@@ -118,4 +118,87 @@ public class AppletSkel extends Applet
    } 
 }
 ```
+## Applet Life Cycle:
+1. Born or Initialization State: Applets enters the initialization state when it is first loaded. It is achieved by init() method of Applet class. Then applet is born.
+2. Running State: Applet enters the running state when the system calls the start() method of Applet class. This occurs automatically after the applet is initialized.
+3. Idle State: An applet becomes idle when it is stopped from running. Stopping occurs automatically when we leave the page containing the currently running applet. This is achieved by calling the stop() method explicitly.
+4. Dead State: An applet is said to be dead when it is removed from memory. This occurs automatically by invoking the destroy() method when we want to quit the browser.
 
+Applet Life Cycle Methods / Applet Initialization and Termination:
+* When an applet begins, the AWT calls the following methods, in this sequence: 
+1. init( ) 
+2. start( ) 
+3. paint( ) 
+* When an applet is terminated, the following sequence of method calls takes place: 
+1. stop( ) 
+2. destroy( )
+
+init( ): 
+* It is the first method to be called. Here we should initialize variables. This method is called only once during the run time of applet. 
+```
+public void init() 
+{ 
+Method body 
+}
+```
+
+start( ): 
+* It is called after init( ). It is also called to restart an applet. Whereas init( ) is called only once. start( ) is called each time an applet is displayed onscreen. So, if a user leaves a web page and comes back, the applet resumes execution at start( ). 
+```
+public void start() 
+{ 
+Method body 
+}
+```
+
+paint( ): 
+* It is called each time our applet’s output must be redrawn. The paint( ) method has one parameter of type Graphics. This parameter will contain the graphics context, which describes the graphics environment in which the applet is running. 
+```
+public void paint(Graphics g) 
+{ 
+Method body 
+}
+```
+
+stop( ): 
+* It is called when a web browser leaves the HTML document containing the applet or when it goes to another page. We should use stop( ) to suspend threads that don’t need to run when the applet is not visible. We can restart them when start( ) is called if the user returns to the page. 
+```
+public void stop() 
+{ 
+Method body 
+}
+```
+
+destroy( ): 
+* The destroy( ) method is called when applet needs to be removed completely from memory. At this point, we should free up any resources the applet may be using. The stop( ) method is always called before destroy( ). 
+```
+public void destroy() 
+{ 
+Method body 
+}
+```
+
+## More About Applet Tag / Full Form Syntax of Applet Tag:
+```
+< APPLET 
+[CODEBASE = codebaseURL] 
+CODE = appletFile 
+[ALT = alternateText] 
+[NAME = appletInstanceName] 
+WIDTH = pixels HEIGHT = pixels 
+[ALIGN = alignment] 
+[VSPACE = pixels] [HSPACE = pixels] > 
+[< PARAM NAME = AttributeName VALUE = AttributeValue>] 
+[< PARAM NAME = AttributeName2 VALUE = AttributeValue>]
+ . . . 
+[HTML Displayed in the absence of Java] 
+</APPLET>
+``` 
+* CODEBASE :- Specifies the URL of the directory in which the applet is stored. If applet is stored in the same directory as the HTML file, then CODEBASE will be ommitted.
+* CODE :- Specifies the name of the applet class to be loaded. It is the name of already compiled .class file in which the executable Java bytecode for the applet is stored.
+* ALT :- Specifies a short text message that should be displayed if the browser understands the APPLET tag but can’t currently run Java applets.
+* NAME :- Specifies a name for the applet. Applets must be named so other applets on the same page can find and communicate with them. To obtain an applet by name, use getApplet( ) method.
+* WIDTH and HEIGHT :- Specifies the size (in pixels) of the applet display area.
+* ALIGN :- Specifies the alignment of the applet. Possible alignment values: LEFT, RIGHT, TOP, BOTTOM, MIDDLE, BASELINE, TEXTTOP, ABSMIDDLE, and ABSBOTTOM.
+* VSPACE and HSPACE :- VSPACE specifies the space, in pixels, above and below the applet. HSPACE specifies the space, in pixels, on each side of the applet.
+* PARAM NAME and VALUE :- Specifies applet specific arguments in an HTML page. Applets access their attributes with the getParameter( ) method.
