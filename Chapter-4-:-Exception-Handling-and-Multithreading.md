@@ -502,3 +502,67 @@ j = 5
 Exit From B
 */
 ```
+
+## Thread Priority:
+* In Java each thread is assigned a priority, the thread with higher priority will get more chance on CPU as compare to thread with lower priority.
+* Priorities are used to ensure that high priority process will get more attention.
+* If the threads are having same priority then they share the processor on a first-come first-serve basis.
+
+Methods:
+* setPriority( ):
+* Syntax : void setPriority(int number)
+* Description : This method is used to set priority from 1 to 10. It may uses constants.
+
+Constants : 
+* MIN_PRIORITY = 1
+* NORM_PRIORITY = 5
+* MAX_PRIORITY = 10
+* These constants are static, so they are accessed using class name.
+* Default priority: Default priority is always NORM_PRIORITY.
+
+getPriority( ):
+* Syntax : int getPriority()
+* Description : This method is used to know the priority of particular thread.
+
+## Synchronization:
+* Multithreading introduces an asynchronous behavior to the program, so the synchronicity must be enforced.
+* Threads uses own data and methods which is provided inside their run () method.
+* But sometimes they try to use data and methods outside themselves and it may create serious problem.
+* When two or more threads need to access shared resources, they need some way to ensure that the resource will be used by only one thread at a time. The process by which this is achieved is called synchronization.
+* For example: One thread trying to read records from file while another thread is still writing to the same file. In Java, this problem can be overcome by using synchronization. The keyword synchronized is used.
+* When method is declared as synchronized, Java creates a monitor (semaphore) and hands it over to the thread that calls method first time.
+* A monitor is an object that is used as a mutually exclusive lock, or mutex.
+* Only one thread can own a monitor at a given time. When a thread acquires a lock, it is said to have monitor, no other thread can enter the synchronized section of code.
+* Monitor is similar to a key and the thread that holds there key can only open the lock.
+* The other threads are said to be waiting for the monitor.
+
+## Thread Methods:
+Thread class methods can be used tom control the behavior of the Thread. It contains following instance methods which can be called using Thread object.
+* public void start ( ) :- Starts the Thread in a separate path of execution, then invokes the run ( ) method on this Thread object.
+* public void run ( ) :- If this thread was constructed using separate Runnable run object, then that Runnable object's run method is called; otherwise, this method does nothing & returns.
+* void destroy( ) :- This method is used to destroy the thread without any cleanup. Any monitors it held would have remained locked. It is deadlock-prone.
+* void suspend() :- It is used to suspend (block) the thread. It is also dead-lock prone.
+* void resume() :- It is used to resume (restart) the suspended thread.
+* void stop() :- It is used to stop the Thread. It will send the thread to dead state.
+* void setName(String name) :- Changes the name of this thread to be equal to the argument name.
+* String getName() :- Returns this thread's name.
+* void setPriority(int newPriority) :- Changes the priority of this thread.
+* int getPriority() :- Returns this thread's priority.
+* void interrupt() :- Interrupts this thread.
+* boolean isAlive() :- Tests if this thread is alive.
+
+Thread class contains following static methods which can be called using Thread class. These methods performs the operation on the currently running Thread.
+* public static void yield ( ) :- Causes the currently running thread to yield to any other threads of the same priority that are waiting to be scheduled.
+* public static void sleep (long milisec) :- Causes the currently running thread to block for at least the specified number of milliseconds.
+* public static boolean holdsLock(Object x) :- Returns true if the current thread holds the lock on the given Object.
+* public static Thread currentThread() :- Returns a reference to the currently running thread, which is the thread that invokes this method.
+* public static void dumpStack() :- Prints the stack trace for the currently running thread, which is useful when debugging a multithreaded application.
+
+Inter Thread Communication:
+* Interprocess communication and inter thread communication is little bit related topics. Inter thread communication is important when you develop an application where two or more threads exchange some information. Thread pooling is avoided by using ITC.
+* There are simply three methods and a little trick which makes thread communication possible.
+* public void wait() :- Causes the current thread to wait until another thread invokes the notify().
+* public void notify() :- Wakes up single thread which is waiting on this object's monitor.
+* public void notifyAll() :- Wakes up all the threads that called wait() on the same object.
+
+* These methods have been implemented as final methods in Object, so they are available in all the classes. All three methods can be called only from within a synchronized context.
