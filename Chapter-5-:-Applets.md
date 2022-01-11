@@ -5,6 +5,17 @@
 * Java Applets revolutionized the way Internet users retrieve and use documents on WWW. It enabled them to create and use fully interactive multimedia Web Documents. A web page can now contain not only a simple text or a static image but also a java applet which, when run, can produce graphics, sounds and moving images.
 * Java Applets therefore have begun to make a significant impact on the WWW.
 
+| Applet  | Application |
+| ------------- | ------------- |
+| Applets do not use main () method for initiating the execution of code. | Applications use main () method for initiating the execution of code.  |
+| Applets cannot be run independently. They run inside the web page using HTML tag.  | Stand alone application can run independently.  |
+| Applets cannot read or write files in the local computer.  | Applications can read or write files in the local computer.  |
+| Applets cannot communicate with other servers on the network.  | Applications can communicate with other servers on the network.  |
+| Applet cannot run any program from local computer.  | Application can run any program from local computer.  |
+| Applets cannot use libraries from other languages such as C and C++.  | Applications can use libraries from other languages such as C and C++.  |
+| Applets are designed to perform small tasks and it is not full-featured application programs.  | Applications are full-featured programs.  |
+| Applets are mainly use for Internet computing.  | Applications are mainly use for standalone computing.  |
+
 Steps To Develop And Test Applets:
 1. Building an Applet code (.java file)
 2. Creating an executable Applet (.class file)
