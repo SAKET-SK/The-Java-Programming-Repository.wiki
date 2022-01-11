@@ -320,3 +320,66 @@ Some miscellaneous API improvements that might come handy are:
 8. jdeps command is added to analyze class files
 9. JDBC-ODBC Bridge has been removed.
 10. PermGen memory space has been removed
+
+## Diamond Problem in Java
+* To understand diamond problem easily, let’s assume that multiple inheritances were supported in java.
+* Let’s say SuperClass is an abstract class declaring some method and ClassA, ClassB are concrete classes.
+
+```
+// SuperClass.java
+package com.journaldev.inheritance;
+
+public abstract class SuperClass {
+
+	public abstract void doSomething();
+}
+```
+```
+// Class A
+package com.journaldev.inheritance;
+public class ClassA extends SuperClass{
+	
+	@Override
+	public void doSomething(){
+		System.out.println("doSomething implementation of A");
+	}
+	
+	//ClassA own method
+	public void methodA(){
+		
+	}
+}
+```
+```
+// Class B
+package com.journaldev.inheritance;
+public class ClassB extends SuperClass{
+
+	@Override
+	public void doSomething(){
+		System.out.println("doSomething implementation of B");
+	}
+	
+	//ClassB specific method
+	public void methodB(){
+		
+	}
+}
+```
+* Now let’s say ClassC implementation would be something like below and it’s extending both ClassA and ClassB.
+```
+// Class C
+package com.journaldev.inheritance;
+// this is just an assumption to explain the diamond problem
+//this code won't compile
+public class ClassC extends ClassA, ClassB{
+
+	public void test(){
+		//calling super class method
+		doSomething();
+	}
+
+}
+```
+* Notice that test() method is making a call to superclass doSomething() method. This leads to the ambiguity as the compiler doesn’t know which superclass method to execute. Because of the diamond-shaped class diagram, it’s referred to as Diamond Problem in java. The diamond problem in Java is the main reason java doesn’t support multiple inheritances in classes.
+* Notice that the above problem with multiple class inheritance can also come with only three classes where all of them has at least one common method.
