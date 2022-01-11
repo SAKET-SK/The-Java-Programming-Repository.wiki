@@ -213,3 +213,29 @@ WIDTH = pixels HEIGHT = pixels
 * ALIGN :- Specifies the alignment of the applet. Possible alignment values: LEFT, RIGHT, TOP, BOTTOM, MIDDLE, BASELINE, TEXTTOP, ABSMIDDLE, and ABSBOTTOM.
 * VSPACE and HSPACE :- VSPACE specifies the space, in pixels, above and below the applet. HSPACE specifies the space, in pixels, on each side of the applet.
 * PARAM NAME and VALUE :- Specifies applet specific arguments in an HTML page. Applets access their attributes with the getParameter( ) method.
+
+## Using Fonts In Applet:
+* Font determines look of the text when it is painted. Font is used when painting on a Graphics context. Font has three properties that contribute the appearance of the text. Family Name : Specifies general name of the Font. 
+1. (ex: Courier) Logical Name: Specifies the category of the Font. 
+2. (ex: Monospaced) Face Name : Specifies specific Font. 
+3. (ex: Courier Italic)
+* Font Constructor To Create Font: Font(String name, int style, int size)
+1. Font Name (Logical Name): Java environment support Dialog, DialogInput, Serif, Sans Serif, Monospaced and Symbol fonts. Dialog is a default font used by applet. 
+2. Font Style: Font.PLAIN Font.BOLD Font. ITALIC Font.BOLD | Font. ITALIC Font Size: It specifies font size in points.
+* Example: 
+```
+Font f = new Font(“Dialog”, Font.BOLD, 15);
+setFont(f);
+```
+| Method | Description |
+| ------------- | ------------- |
+| string getFamily() | Returns the family name of this Font. Ex: Courier |
+| static Font getFont(String property) | Returns a Font object from the system properties list. |
+| String getFontName() | Returns the font face name of this Font. Ex: Courier Italic |
+| int getSize() | Returns the point size of this Font, rounded to an integer |
+| int getStyle() | Returns the style of this Font. Ex: PLAIN, BOLD, ITALIC |
+| boolean isBold() | Indicates whether or not this Font object's style is BOLD. |
+| boolean isItalic() | Indicates whether or not this Font object's style is ITALIC. |
+| boolean isPlain() | Indicates whether or not this Font object's style is PLAIN. |
+| int hashCode() | Returns a hash code for this Font. It is unique code. |
+| boolean equals(Object obj) | Compares this Font object to the specified Object. If it match, return true otherwise false. |
